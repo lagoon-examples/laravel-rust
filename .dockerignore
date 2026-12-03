@@ -1,0 +1,8 @@
+.env
+.git
+.postgres
+_local
+node_modules
+public/build
+public/hot
+target

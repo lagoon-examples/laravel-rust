@@ -1,0 +1,51 @@
+name: laravel-rust
+
+x-environment: &environment
+    LAGOON_ENVIRONMENT: local
+    LAGOON_ROUTE: http://localhost:3000
+    LAGOON_ROUTES: http://localhost:3000
+    # Local only. On Lagoon, APP_KEY is a Lagoon variable.
+    APP_KEY: 'base64:PMYH7Om2vAmlSAQvT9T0f3xH70BL5F1ijI8WqlWpqNM='
+
+services:
+    app:
+        build:
+            context: .
+            dockerfile: lagoon/app.dockerfile
+            target: app
+        labels:
+            lagoon.type: basic-persistent
+            lagoon.persistent: /app/storage/app
+        ports:
+            - '3000:3000'
+        environment: *environment
+        volumes:
+            - storage:/app/storage/app
+        depends_on:
+            - postgres
+
+    worker:
+        build:
+            context: .
+            dockerfile: lagoon/app.dockerfile
+            target: worker
+        labels:
+            lagoon.type: worker-persistent
+            lagoon.persistent.name: app
+            lagoon.persistent: /app/storage/app
+        environment: *environment
+        volumes:
+            - storage:/app/storage/app
+        depends_on:
+            - postgres
+
+    postgres:
+        image: uselagoon/postgres-18:latest
+        labels:
+            lagoon.type: postgres
+        volumes:
+            - db:/var/lib/postgresql/data
+
+volumes:
+    storage: {}
+    db: {}

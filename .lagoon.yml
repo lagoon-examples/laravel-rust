@@ -1,0 +1,16 @@
+docker-compose-yaml: docker-compose.yml
+
+tasks:
+    post-rollout:
+        - run:
+              name: Migrate
+              command: /app/laravel-rust migrate --force
+              service: app
+
+environments:
+    main:
+        cronjobs:
+            - name: Scheduler
+              schedule: '* * * * *'
+              command: /app/laravel-rust schedule:run
+              service: worker
