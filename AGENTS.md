@@ -18,13 +18,15 @@ This is a full-stack Laravel for Rust application with an Inertia + React + Type
 
 ## Commands
 
-- Run tests: `cargo test` (filter by name, e.g. `cargo test posts`)
-- Run app commands: `laravel <command>` (e.g. `laravel route:list`, `laravel list`, `laravel migrate`), or `cargo run -- <command>` if the `laravel` CLI is not installed
-- Lint Rust: `cargo clippy --all-targets`
-- Format Rust: `cargo fmt`
-- Typecheck frontend: `npm run types:check`
-- Lint/format frontend: `npm run check` / `npm run check:fix`
-- Build frontend assets: `npm run build` (or `npm run build:ssr` for SSR)
+mise provides the tools, the environment and the local PostgreSQL. Run `mise prep` after cloning, checkouts and rebases, and `mise dev` to start the server, queue worker and Vite. Prefix every other command with `mise x --`:
+
+- Run tests: `mise x -- cargo test` (filter by name, e.g. `mise x -- cargo test posts`)
+- Run app commands: `mise x -- laravel <command>` (e.g. `mise x -- laravel route:list`, `mise x -- laravel migrate`)
+- Lint Rust: `mise x -- cargo clippy --all-targets`
+- Format Rust: `mise x -- cargo fmt`
+- Typecheck frontend: `mise x -- npm run types:check`
+- Lint/format frontend: `mise x -- npm run check` / `mise x -- npm run check:fix`
+- Build frontend assets: `mise x -- npm run build` (or `mise x -- npm run build:ssr` for SSR)
 
 ## Conventions
 
