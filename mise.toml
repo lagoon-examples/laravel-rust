@@ -1,0 +1,37 @@
+min_version = "2026.12.0"
+
+[settings]
+lockfile = true
+
+[tools]
+rust = "1.99.1"
+node = "24"
+"github:theseus-rs/postgresql-binaries" = "18.7.0"
+"github:laravel/cli-releases" = "0.4.0"
+
+[env]
+PGDATA = "{{ config_root }}/.postgres/data"
+PGHOST = "{{ config_root }}/.postgres"
+DATABASE_URL = "postgres://postgres@localhost/laravel?host={{ config_root }}/.postgres"
+
+[tasks.prep]
+description = "Prepare the project: dependencies, .env and the local database"
+depends = ["db:start"]
+run = [
+  "npm ci",
+  "[ -f .env ] || laravel key:generate",
+  "laravel migrate --no-interaction",
+]
+
+[tasks.dev]
+description = "Run the server, queue worker and Vite with hot reload"
+depends = ["db:start"]
+run = "laravel dev"
+
+[tasks."db:start"]
+description = "Start the local Postgres if it isn't running"
+run = "scripts/db-start.sh"
+
+[tasks."db:stop"]
+description = "Stop the local Postgres"
+run = "if pg_ctl status > /dev/null; then pg_ctl stop -m fast; fi"
