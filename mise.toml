@@ -17,7 +17,12 @@ DATABASE_URL = "postgres://postgres@localhost/laravel?host={{ config_root }}/.po
 [tasks.prep]
 description = "Prepare the project: dependencies, .env and the local database"
 depends = ["db:start"]
-run = ["npm ci", "[ -f .env ] || laravel key:generate", "laravel migrate --no-interaction"]
+run = [
+    "node scripts/check-versions.mjs",
+    "npm ci",
+    "[ -f .env ] || laravel key:generate",
+    "laravel migrate --no-interaction",
+]
 
 [tasks.dev]
 description = "Run the server, queue worker and Vite with hot reload"

@@ -28,6 +28,10 @@ mise provides the tools, the environment and the local PostgreSQL. Run `mise pre
 - Lint/format frontend: `mise x -- npm run check` / `mise x -- npm run check:fix`
 - Build frontend assets: `mise x -- npm run build` (or `mise x -- npm run build:ssr` for SSR)
 
+## Lagoon
+
+Before changing `lagoon/`, `docker-compose.yml`, `.lagoon.yml`, `mise.toml` or how the app reads its environment, read `README.md`: it explains how the app runs locally and on Lagoon, and why.
+
 ## Conventions
 
 - Check the installed framework docs first. Never guess Laravel for Rust APIs from Laravel PHP or other Rust frameworks—use the `writing-laravel-rust-apps` skill to locate and read the exact Markdown docs for the installed `laravel-rust` version.
