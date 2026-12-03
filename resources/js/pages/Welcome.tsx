@@ -1,3 +1,4 @@
+import { Link } from '@inertiajs/react';
 import { useEffect, useRef, useState } from 'react';
 
 import laravel from '../../images/laravel.svg';
@@ -29,6 +30,12 @@ export default function Welcome({ laravelVersion }: Props) {
                     >
                         Documentation
                     </a>
+                    <Link
+                        href="/status"
+                        className="font-medium text-zinc-400 underline decoration-zinc-500/30 underline-offset-4 transition hover:decoration-zinc-500 text-[11px]"
+                    >
+                        Status
+                    </Link>
                 </footer>
             </div>
         </>

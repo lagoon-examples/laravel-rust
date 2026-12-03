@@ -7,6 +7,7 @@ The commits build the demo step by step:
 1. The skeleton from `laravel new --rust`.
 2. Local development with mise.
 3. The Lagoon setup: everything an existing Laravel Rust application needs to run on Lagoon.
+4. A status page at `/status`, linked from the welcome page, that checks each part of the setup: the database, the queue worker, the scheduler and the shared storage.
 
 ## Services
 
